@@ -1,0 +1,43 @@
+/* ──────────────────────────────────────────────────────────────────────────────
+ * Arc-Wise Animations
+ * ────────────────────────────────────────────────────────────────────────── */
+
+@keyframes aw-spring-up {
+  from { opacity: 0; transform: translate3d(0, 16px, 0) scale(0.96); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes aw-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes aw-slide-in-right {
+  from { opacity: 0; transform: translate3d(24px, 0, 0) scale(0.98); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes aw-fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes aw-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Message entry animation */
+.aw-message {
+  animation: aw-slide-in-right var(--aw-dur-normal) var(--aw-spring-bouncy) both;
+  will-change: transform, opacity;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration:     0.01ms !important;
+    animation-iteration-count: 1  !important;
+    transition-duration:    0.01ms !important;
+    scroll-behavior:        auto  !important;
+  }
+}

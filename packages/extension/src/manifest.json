@@ -1,0 +1,94 @@
+{
+  "manifest_version": 3,
+  "name": "Arc-Wise",
+  "version": "0.1.0",
+  "description": "Open-source AI browser companion. Analyze pages, automate tasks, bring your own API keys.",
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "tabs",
+    "activeTab",
+    "scripting",
+    "contextMenus",
+    "notifications",
+    "alarms",
+    "offscreen",
+    "aiLanguageModelOriginTrial"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_title": "Open Arc-Wise",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png",
+    "256": "icons/icon-256.png"
+  },
+  "background": {
+    "service_worker": "service-worker.js",
+    "type": "module"
+  },
+  "side_panel": {
+    "default_path": "side-panel/index.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "content-scripts/page-analyzer.js",
+        "content-scripts/selection-toolbar.js",
+        "content-scripts/accessibility.js",
+        "content-scripts/sidebar-injector.js",
+        "content-scripts/dom-agent.js"
+      ],
+      "css": ["content-scripts/content-styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "options/index.html",
+  "sandbox": {
+    "pages": ["sandbox/sandbox.html"]
+  },
+  "commands": {
+    "open-sidebar": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+E",
+        "mac": "Command+Shift+E"
+      },
+      "description": "Open Arc-Wise side panel"
+    },
+    "open-options": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+O",
+        "mac": "Command+Shift+O"
+      },
+      "description": "Open Arc-Wise Settings"
+    },
+    "open-command-palette": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+K",
+        "mac": "Command+Shift+K"
+      },
+      "description": "Open command palette"
+    }
+  },
+  "minimum_chrome_version": "116",
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "side-panel/index.html",
+        "sandbox/sandbox.html",
+        "offscreen/index.html",
+        "assets/*",
+        "icons/*"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

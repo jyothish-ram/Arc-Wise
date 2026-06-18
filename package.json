@@ -1,0 +1,36 @@
+{
+  "name": "arc-wise",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Open-source AI browser companion — analyze pages, automate tasks, bring your own API keys.",
+  "author": "Arc-Wise Contributors",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/arc-wise/arc-wise"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @arc-wise/extension dev",
+    "build": "pnpm -r build",
+    "build:ext": "pnpm --filter @arc-wise/extension build",
+    "lint": "eslint packages/",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "clean": "pnpm -r clean"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.287",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "eslint": "^9.0.0",
+    "prettier": "^3.4.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}

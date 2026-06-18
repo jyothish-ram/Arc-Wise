@@ -1,0 +1,192 @@
+/* ──────────────────────────────────────────────────────────────────────────────
+ * Arc-Wise Ultra-Glass Floating Bar
+ * ────────────────────────────────────────────────────────────────────────── */
+
+.aw-floating-bar {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483640;
+  font-family: var(--aw-font-sans);
+  font-size: var(--aw-text-base);
+  line-height: var(--aw-leading-relaxed);
+  color: var(--aw-text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Expanded State ────────────────────────────────────────────────────── */
+
+.aw-floating-bar__panel {
+  display: flex;
+  align-items: center;
+  gap: var(--aw-space-3);
+  padding: 10px 12px 10px 24px;
+  background: var(--aw-glass-base);
+  backdrop-filter: blur(var(--aw-blur-lg));
+  -webkit-backdrop-filter: blur(var(--aw-blur-lg));
+  border: 1px solid var(--aw-border-subtle);
+  border-radius: var(--aw-radius-full);
+  box-shadow: 0 16px 64px rgba(0, 0, 0, 0.4);
+  min-width: 360px;
+  max-width: 480px;
+  animation: aw-fb-slideUp var(--aw-dur-slow) var(--aw-spring-bouncy) both;
+  will-change: transform, opacity;
+}
+
+.aw-floating-bar__panel--hidden {
+  animation: aw-fb-slideDown var(--aw-dur-normal) var(--aw-ease-smooth) both;
+  pointer-events: none;
+}
+
+/* ─── Context Indicator ─────────────────────────────────────────────────── */
+
+.aw-floating-bar__context {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--aw-text-xs);
+  color: var(--aw-text-secondary);
+  flex-shrink: 0;
+}
+
+.aw-floating-bar__context-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--aw-text-title);
+  opacity: 0.5;
+}
+
+/* ─── Input ─────────────────────────────────────────────────────────────── */
+
+.aw-floating-bar__input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--aw-text-title);
+  font-family: inherit;
+  font-size: var(--aw-text-md);
+  font-weight: 300;
+  padding: 4px 0;
+}
+
+.aw-floating-bar__input::placeholder {
+  color: var(--aw-text-tertiary);
+}
+
+/* ─── Action Buttons ────────────────────────────────────────────────────── */
+
+.aw-floating-bar__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--aw-text-secondary);
+  cursor: pointer;
+  font-size: 16px;
+  flex-shrink: 0;
+  transition: all var(--aw-duration-fast) var(--aw-ease-smooth);
+}
+
+.aw-floating-bar__btn:hover {
+  color: var(--aw-text-title);
+  background: var(--aw-layer-hover);
+}
+
+.aw-floating-bar__btn--send {
+  background: var(--aw-text-title);
+  color: var(--aw-arc-bg);
+}
+
+.aw-floating-bar__btn--send:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 16px rgba(255, 255, 255, 0.2);
+}
+
+.aw-floating-bar__btn--send:active {
+  transform: scale(0.95);
+}
+
+/* ─── Minimized Pill ────────────────────────────────────────────────────── */
+
+.aw-floating-bar__pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background: var(--aw-glass-base);
+  backdrop-filter: blur(var(--aw-blur-lg));
+  -webkit-backdrop-filter: blur(var(--aw-blur-lg));
+  border: 1px solid var(--aw-border-subtle);
+  border-radius: 50%;
+  box-shadow: 0 16px 64px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  color: var(--aw-text-title);
+  font-size: 20px;
+  transition: all var(--aw-duration-normal) var(--aw-spring);
+  animation: aw-fb-scaleIn var(--aw-dur-slow) var(--aw-spring-bouncy) both;
+  will-change: transform, opacity;
+}
+
+.aw-floating-bar__pill:hover {
+  transform: scale(1.05);
+  background: var(--aw-glass-heavy);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+  border-color: var(--aw-border-highlight);
+}
+
+.aw-floating-bar__pill:active {
+  transform: scale(0.95);
+}
+
+/* ─── Keyframes ─────────────────────────────────────────────────────────── */
+
+@keyframes aw-fb-slideUp {
+  from {
+    opacity: 0;
+    transform: translate3d(-50%, 24px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0) scale(1);
+  }
+}
+
+@keyframes aw-fb-slideDown {
+  from {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(-50%, 24px, 0) scale(0.96);
+  }
+}
+
+@keyframes aw-fb-scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ─── Reduced Motion ────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .aw-floating-bar__panel,
+  .aw-floating-bar__pill {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["chrome"],
+    "paths": {
+      "@/*": ["./src/*"],
+      "@arc-wise/core": ["../core/src/index.ts"],
+      "@arc-wise/core/*": ["../core/src/*"]
+    },
+    "baseUrl": "."
+  },
+  "include": ["src", "../core/src"],
+  "exclude": ["node_modules", "dist"]
+}

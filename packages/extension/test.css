@@ -1,0 +1,37 @@
+.aw-blur-backdrop.aw-blur-backdrop--sidebar {
+  top: 0;
+  right: 0;
+  width: 520px;
+  height: 100vh;
+  
+  opacity: 1 !important;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+
+  mask-image: linear-gradient(to right, transparent 0px, black 120px);
+  -webkit-mask-image: linear-gradient(to right, transparent 0px, black 120px);
+
+  transform: translateX(100%) !important;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
+}
+
+.aw-blur-backdrop.aw-blur-backdrop--sidebar.aw-blur-backdrop--visible {
+  transform: translateX(0) !important;
+}
+
+.aw-container--sidebar {
+  top: 0;
+  right: 0;
+  width: 400px;
+  height: 100vh;
+  transform: translateX(100%);
+  opacity: 1 !important;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  border: none;
+}
+.aw-container--sidebar.aw-open { 
+  transform: translateX(0); 
+}

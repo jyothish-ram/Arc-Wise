@@ -1,0 +1,188 @@
+/* ──────────────────────────────────────────────────────────────────────────────
+ * Selection Toolbar — Floating AI action bar on text selection
+ *
+ * Appears near selected text with quick AI actions.
+ * Shadow-DOM isolated — no external style leakage.
+ * ────────────────────────────────────────────────────────────────────────── */
+
+.aw-selection-toolbar {
+  position: fixed;
+  z-index: 2147483645;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #e8e8ed;
+  -webkit-font-smoothing: antialiased;
+  animation: aw-st-popIn 250ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.aw-selection-toolbar__panel {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  background: rgba(18, 18, 26, 0.94);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* ─── Action Buttons ────────────────────────────────────────────────────── */
+
+.aw-selection-toolbar__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    color 150ms,
+    background 150ms;
+}
+
+.aw-selection-toolbar__btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.aw-selection-toolbar__btn:active {
+  background: rgba(255, 255, 255, 0.15);
+  transform: scale(0.96);
+}
+
+.aw-selection-toolbar__btn--accent {
+  color: #c4abff;
+}
+
+.aw-selection-toolbar__btn--accent:hover {
+  color: #ffffff;
+  background: rgba(124, 58, 237, 0.25);
+}
+
+.aw-selection-toolbar__icon {
+  font-size: 14px;
+  line-height: 1;
+}
+
+/* ─── Separator ─────────────────────────────────────────────────────────── */
+
+.aw-selection-toolbar__sep {
+  width: 1px;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 0 2px;
+  flex-shrink: 0;
+}
+
+/* ─── Arrow Indicator ───────────────────────────────────────────────────── */
+
+.aw-selection-toolbar__arrow {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: rgba(18, 18, 26, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transform: rotate(45deg);
+}
+
+.aw-selection-toolbar__arrow--bottom {
+  bottom: -5px;
+  left: 50%;
+  margin-left: -5px;
+  border-top: none;
+  border-left: none;
+}
+
+.aw-selection-toolbar__arrow--top {
+  top: -5px;
+  left: 50%;
+  margin-left: -5px;
+  border-bottom: none;
+  border-right: none;
+}
+
+/* ─── Closing animation ─────────────────────────────────────────────────── */
+
+.aw-selection-toolbar--closing {
+  animation: aw-st-popOut 150ms ease-in both;
+  pointer-events: none;
+}
+
+/* ─── Keyframes ─────────────────────────────────────────────────────────── */
+
+@keyframes aw-st-popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.85) translateY(4px);
+  }
+  70% {
+    transform: scale(1.02) translateY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes aw-st-popOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+/* ─── Light Theme ───────────────────────────────────────────────────────── */
+
+:host([data-theme='light']) .aw-selection-toolbar__panel {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(0, 0, 0, 0.1);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+:host([data-theme='light']) .aw-selection-toolbar__btn {
+  color: rgba(0, 0, 0, 0.6);
+}
+
+:host([data-theme='light']) .aw-selection-toolbar__btn:hover {
+  color: #1a1a2e;
+  background: rgba(0, 0, 0, 0.06);
+}
+
+:host([data-theme='light']) .aw-selection-toolbar__btn--accent {
+  color: #7c3aed;
+}
+
+:host([data-theme='light']) .aw-selection-toolbar__sep {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+:host([data-theme='light']) .aw-selection-toolbar__arrow {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+/* ─── Reduced Motion ────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .aw-selection-toolbar {
+    animation: none !important;
+  }
+}

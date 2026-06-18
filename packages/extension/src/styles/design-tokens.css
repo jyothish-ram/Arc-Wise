@@ -1,0 +1,180 @@
+/* ──────────────────────────────────────────────────────────────────────────────
+ * Arc-Wise Design Tokens
+ * Single source of truth for every visual value.
+ * All tokens are consumed by side-panel.css, options.css, and content scripts.
+ * ────────────────────────────────────────────────────────────────────────── */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ── Dark mode (default) ───────────────────────────────────────────────────── */
+:root {
+  /* ─── Background ─────────────────────────────────────────────────────────
+     The panel iframe sits on top of the glass injector container.
+     Panel background must be transparent so the glass shows through.
+     --aw-bg-base is used ONLY for opaque sub-regions (input bar, footer). */
+  --aw-bg-base:    #1c1c1e;   /* opaque — input/footer regions only */
+  --aw-bg-raised:  rgba(40, 40, 44, 0.92);  /* cards, dropdowns */
+  --aw-bg-overlay: rgba(50, 50, 55, 0.96);  /* tooltips, popovers */
+
+  /* ─── Surface layers (translucent, stack on the glass background) ─────── */
+  --aw-surface-0: rgba(255, 255, 255, 0.00);
+  --aw-surface-1: rgba(255, 255, 255, 0.04);
+  --aw-surface-2: rgba(255, 255, 255, 0.07);
+  --aw-surface-3: rgba(255, 255, 255, 0.11);
+  --aw-surface-4: rgba(255, 255, 255, 0.16);
+
+  /* ─── Borders ─────────────────────────────────────────────────────────── */
+  --aw-border-faint:    rgba(255, 255, 255, 0.06);
+  --aw-border-default:  rgba(255, 255, 255, 0.10);
+  --aw-border-strong:   rgba(255, 255, 255, 0.18);
+  --aw-border-focus:    rgba(124, 58, 237, 0.50);
+
+  /* ─── Text ────────────────────────────────────────────────────────────── */
+  --aw-text-primary:   rgba(255, 255, 255, 0.92);
+  --aw-text-secondary: rgba(255, 255, 255, 0.55);
+  --aw-text-tertiary:  rgba(255, 255, 255, 0.32);
+  --aw-text-disabled:  rgba(255, 255, 255, 0.20);
+  --aw-text-inverse:   #1c1c1e;
+
+  /* ─── Accent (purple) ─────────────────────────────────────────────────── */
+  --aw-accent:        #7c3aed;          /* solid — for fills, not overlays */
+  --aw-accent-hover:  #6d28d9;
+  --aw-accent-subtle: rgba(124, 58, 237, 0.12);
+  --aw-accent-border: rgba(124, 58, 237, 0.35);
+  --aw-accent-text:   #a78bfa;          /* accent text on dark bg */
+
+  /* ─── Semantic colors ─────────────────────────────────────────────────── */
+  --aw-red:    #ef4444;
+  --aw-red-subtle: rgba(239, 68, 68, 0.12);
+  --aw-green:  #10b981;
+  --aw-green-subtle: rgba(16, 185, 129, 0.12);
+  --aw-blue:   #3b82f6;
+  --aw-blue-subtle: rgba(59, 130, 246, 0.12);
+
+  /* ─── Typography ──────────────────────────────────────────────────────── */
+  --aw-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --aw-font-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+
+  /* Scale: xs=11 sm=12 base=13 md=14 lg=16 xl=20 */
+  --aw-text-xs:   11px;
+  --aw-text-sm:   12px;
+  --aw-text-base: 13px;
+  --aw-text-md:   14px;
+  --aw-text-lg:   16px;
+  --aw-text-xl:   20px;
+
+  --aw-leading-tight:   1.35;
+  --aw-leading-normal:  1.5;
+  --aw-leading-relaxed: 1.65;
+
+  /* ─── Spacing (4px base grid) ─────────────────────────────────────────── */
+  --aw-space-1:  4px;
+  --aw-space-2:  8px;
+  --aw-space-3:  12px;
+  --aw-space-4:  16px;
+  --aw-space-5:  20px;
+  --aw-space-6:  24px;
+  --aw-space-8:  32px;
+  --aw-space-10: 40px;
+  --aw-space-12: 48px;
+
+  /* ─── Border radius ───────────────────────────────────────────────────── */
+  --aw-radius-sm:   4px;
+  --aw-radius-md:   8px;
+  --aw-radius-lg:   12px;
+  --aw-radius-xl:   16px;
+  --aw-radius-2xl:  20px;
+  --aw-radius-full: 9999px;
+
+  /* ─── Component sizes ─────────────────────────────────────────────────── */
+  --aw-btn-height-sm: 26px;
+  --aw-btn-height-md: 32px;
+  --aw-btn-height-lg: 40px;
+
+  /* ─── Motion (Premium Fluid Springs) ──────────────────────────────────── */
+  --aw-ease-out:      cubic-bezier(0.16, 1, 0.3, 1);       /* Extremely smooth ease-out */
+  --aw-spring-bouncy: cubic-bezier(0.34, 1.56, 0.64, 1);   /* Apple UI playful spring */
+  --aw-spring-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);      /* Apple UI standard fluid spring */
+  --aw-spring-gentle: cubic-bezier(0.25, 1, 0.5, 1);       /* Soft spring without overshoot */
+  
+  --aw-dur-fast:    150ms;
+  --aw-dur-normal:  250ms;
+  --aw-dur-slow:    400ms;
+
+  /* ─── Elevation (box-shadow) ─────────────────────────────────────────── */
+  --aw-shadow-sm:  0 1px 3px rgba(0,0,0,0.30), 0 1px 2px rgba(0,0,0,0.20);
+  --aw-shadow-md:  0 4px 12px rgba(0,0,0,0.35), 0 2px 4px rgba(0,0,0,0.20);
+  --aw-shadow-lg:  0 8px 24px rgba(0,0,0,0.40), 0 4px 8px rgba(0,0,0,0.20);
+
+  /* ─── Legacy aliases (keep while migrating) ───────────────────────────── */
+  --aw-bg-brand:        var(--aw-accent);
+  --aw-accent-base:     var(--aw-accent);
+  --aw-accent-glow:     var(--aw-accent-subtle);
+  --aw-layer-1:         var(--aw-surface-1);
+  --aw-layer-2:         var(--aw-surface-2);
+  --aw-layer-3:         var(--aw-surface-3);
+  --aw-layer-hover:     var(--aw-surface-3);
+  --aw-border-subtle:   var(--aw-border-default);
+  --aw-border-highlight:var(--aw-border-strong);
+  --aw-text-title:      var(--aw-text-primary);
+  --aw-tracking-tight:  -0.015em;
+  --aw-leading-snug:    var(--aw-leading-tight);
+  --aw-duration-fast:   var(--aw-dur-fast);
+  --aw-duration-normal: var(--aw-dur-normal);
+  --aw-ease-smooth:     var(--aw-ease-out);
+  --aw-spring:          var(--aw-spring-snappy);
+  --aw-glass-blur:      none; /* No nested blur inside the panel iframe */
+  --aw-glass-base:      var(--aw-bg-raised);
+  --aw-glass-heavy:     var(--aw-bg-overlay);
+  --aw-shadow-inner:    inset 0 1px 0 rgba(255,255,255,0.07);
+  --aw-shadow-ambient:  var(--aw-shadow-md);
+}
+
+/* ── Light mode ────────────────────────────────────────────────────────────── */
+[data-theme='light'] {
+  --aw-bg-base:    #f5f5f7;
+  --aw-bg-raised:  #ffffff;
+  --aw-bg-overlay: #e8e8ed;
+
+  --aw-surface-0: rgba(0, 0, 0, 0.00);
+  --aw-surface-1: rgba(0, 0, 0, 0.04);
+  --aw-surface-2: rgba(0, 0, 0, 0.07);
+  --aw-surface-3: rgba(0, 0, 0, 0.11);
+  --aw-surface-4: rgba(0, 0, 0, 0.16);
+
+  --aw-border-faint:   rgba(0, 0, 0, 0.06);
+  --aw-border-default: rgba(0, 0, 0, 0.10);
+  --aw-border-strong:  rgba(0, 0, 0, 0.18);
+  --aw-border-focus:   rgba(124, 58, 237, 0.50);
+
+  --aw-text-primary:   rgba(0, 0, 0, 0.88);
+  --aw-text-secondary: rgba(0, 0, 0, 0.50);
+  --aw-text-tertiary:  rgba(0, 0, 0, 0.30);
+  --aw-text-disabled:  rgba(0, 0, 0, 0.20);
+  --aw-text-inverse:   #ffffff;
+
+  --aw-accent:        #7c3aed;
+  --aw-accent-hover:  #6d28d9;
+  --aw-accent-subtle: rgba(124, 58, 237, 0.10);
+  --aw-accent-border: rgba(124, 58, 237, 0.30);
+  --aw-accent-text:   #6d28d9;
+
+  --aw-red-subtle:   rgba(239, 68, 68, 0.10);
+  --aw-green-subtle: rgba(16, 185, 129, 0.10);
+  --aw-blue-subtle:  rgba(59, 130, 246, 0.10);
+
+  --aw-shadow-sm:  0 1px 3px rgba(0,0,0,0.10), 0 1px 2px rgba(0,0,0,0.06);
+  --aw-shadow-md:  0 4px 12px rgba(0,0,0,0.12), 0 2px 4px rgba(0,0,0,0.06);
+  --aw-shadow-lg:  0 8px 24px rgba(0,0,0,0.15), 0 4px 8px rgba(0,0,0,0.08);
+
+  --aw-glass-blur:  none;
+  --aw-glass-base:  var(--aw-bg-raised);
+  --aw-glass-heavy: var(--aw-bg-raised);
+  --aw-shadow-inner: inset 0 1px 0 rgba(255,255,255,0.9), inset 0 0 0 1px rgba(0,0,0,0.04);
+}
+
+/* ── Light mode floating elements ── */
+[data-theme='light'] .aw-conv-history__panel,
+[data-theme='light'] .aw-palette {
+  background: #ffffff;
+}
